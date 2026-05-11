@@ -96,7 +96,7 @@ namespace InterviewManagment.API
                 app.UseDeveloperExceptionPage();
             }
 
-
+            app.MapGroup("api/v1").MapSessionsApi();
             app.MapGroup("api/v1").MapAvailabilitySlotsApi();
             app.MapGroup("api/v1").MapInterviewTasksApi();
             app.MapGroup("api/v1").MapUsersApi();
