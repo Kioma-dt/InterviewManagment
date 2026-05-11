@@ -53,7 +53,7 @@ namespace InterviewManagment.API.Api
         }
 
 
-        [Authorize]
+        //[Authorize]
         public static async Task<
             Results<Ok<Success<IEnumerable<InterviewTask>>>, InternalServerError<Status>>
         > HandleGetAll(

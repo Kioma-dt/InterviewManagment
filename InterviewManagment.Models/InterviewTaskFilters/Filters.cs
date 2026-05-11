@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,7 +12,7 @@ namespace InterviewManagment.Models.InterviewTaskFilters
     public interface IInterviewTaskFilter
     {
         InterviewTaskFilterType Type { get; }
-        bool Apply(InterviewTask interviewTask);
+        Expression<Func<InterviewTask, bool>> Apply();
     }
 
     public class DifficultyLevelInterviewTaskFilter
@@ -25,9 +26,13 @@ namespace InterviewManagment.Models.InterviewTaskFilters
             _level = level; 
         }
 
-        public bool Apply(InterviewTask interviewTask)
+        public Expression<Func<InterviewTask, bool>> Apply()
         {
-            return interviewTask.DifficultyLevel == _level;
+            var parametr = Expression.Parameter(typeof(InterviewTask), "t");
+            var property = Expression.Property(parametr, "DifficultyLevel");
+            var constant = Expression.Constant(_level);
+            var equal = Expression.Equal(property, constant);
+            return Expression.Lambda<Func<InterviewTask, bool>>(equal, parametr);
         }
     }
 
@@ -44,9 +49,13 @@ namespace InterviewManagment.Models.InterviewTaskFilters
         }
 
 
-        public bool Apply(InterviewTask interviewTask)
+        public Expression<Func<InterviewTask, bool>> Apply()
         {
-            return interviewTask.Theme == _theme;
+            var parametr = Expression.Parameter(typeof(InterviewTask), "t");
+            var property = Expression.Property(parametr, "Theme");
+            var constant = Expression.Constant(_theme);
+            var equal = Expression.Equal(property, constant);
+            return Expression.Lambda<Func<InterviewTask, bool>>(equal, parametr);
         }
     }
 }

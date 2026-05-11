@@ -16,7 +16,7 @@ namespace InterviewManagment.API.Clients.Repositories
 
             foreach(var filter in filters)
             {
-                tasks = tasks.Where(x => filter.Apply(x));
+                tasks = tasks.Where(filter.Apply());
             }
 
             return await tasks.ToListAsync();
