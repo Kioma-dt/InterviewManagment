@@ -44,14 +44,14 @@ namespace InterviewManagment.API.Api
                 .WithDescription("Update availability slots by it's id");
 
             groups
-                .MapPatch("slots/{slotId}/book", AvailabilitySlotsAPI.HandleBook)
+                .MapPatch("slots/{slotId}/candidate/book/{candidateId}", AvailabilitySlotsAPI.HandleBook)
                 .WithName("BookCandidate")
                 .WithDisplayName("Book Candidate")
                 .WithTags(["slots"])
                 .WithDescription("Book candidate to availability slot");
 
             groups
-                .MapPatch("slots/{slotId}/unbook", AvailabilitySlotsAPI.HandleUnBook)
+                .MapPatch("slots/{slotId}/candidate/unbook", AvailabilitySlotsAPI.HandleUnBook)
                 .WithName("UnbookCandidate")
                 .WithDisplayName("Unbook Candidate")
                 .WithTags(["slots"])
@@ -176,7 +176,7 @@ namespace InterviewManagment.API.Api
             Results<Ok<Success<AvailabilitySlot>>, BadRequest<Status>, InternalServerError<Status>>
         > HandleBook(
             [FromServices] AvailabilitySlotsController controller,
-            [FromBody] Guid candidateId,
+            Guid candidateId,
             Guid slotId)
         {
             try
