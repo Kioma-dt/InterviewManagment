@@ -1,6 +1,10 @@
 ﻿using InterviewManagment.DataAccess;
 using InterviewManagment.Models.Entities;
+using InterviewManagment.API.Clients.Repositories.Abstractions;
 using Microsoft.EntityFrameworkCore;
+
+
+
 
 namespace InterviewManagment.API.Clients.Repositories
 {

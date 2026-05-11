@@ -1,13 +1,26 @@
 ﻿using InterviewManagment.API.Clients.Repositories.Abstractions;
+using InterviewManagment.Models.InterviewTaskFilters;
 
 namespace InterviewManagment.API.Controllers
 {
     public class InterviewTasksController(IInterviewTasksRepository interviewTasksRepository)
     {
         private readonly IInterviewTasksRepository _interviewTasksRepository = interviewTasksRepository;
-        public async Task<IEnumerable<InterviewTask>> GetAll()
+        public async Task<IEnumerable<InterviewTask>> GetWtihFilters(int? level, string?theme)
         {
-            return await _interviewTasksRepository.GetAll();
+            var filters = new List<IInterviewTaskFilter>();
+
+            if (level is not null)
+            {
+                filters.Add(new DifficultyLevelInterviewTaskFilter(level.Value));
+            }
+
+            if (theme is not null)
+            {
+                filters.Add(new ThemeInterviewTaskFilter(theme));
+            }
+
+            return await _interviewTasksRepository.GetWithFilters(filters);
         }
         public async Task<InterviewTask> GetById(Guid interviewTaskId)
         {

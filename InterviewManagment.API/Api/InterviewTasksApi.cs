@@ -15,10 +15,10 @@ namespace InterviewManagment.API.Api
         {
             groups
                 .MapGet("tasks", InterviewTasksAPI.HandleGetAll)
-                .WithName("GetAllTasks")
-                .WithDisplayName("Get All Tasks")
+                .WithName("GetTasksWithFilters")
+                .WithDisplayName("GetTasksWithFilters")
                 .WithTags(["tasks"])
-                .WithDescription("Returns all interview tasks");
+                .WithDescription("Returns all interview tasks that corrsponds filtrs");
 
             groups
                 .MapGet("tasks/{id}", InterviewTasksAPI.HandleGetById)
@@ -56,11 +56,13 @@ namespace InterviewManagment.API.Api
         public static async Task<
             Results<Ok<Success<IEnumerable<InterviewTask>>>, InternalServerError<Status>>
         > HandleGetAll(
-            [FromServices] InterviewTasksController controller)
+            [FromServices] InterviewTasksController controller,
+            [FromQuery] int? difficultyLevel,
+            [FromQuery] string? theme)
         {
             try
             {
-                var response = await controller.GetAll();
+                var response = await controller.GetWtihFilters(difficultyLevel, theme);
                 return TypedResults.Ok(
                     new Success<IEnumerable<InterviewTask>>(200, "success", response));
             }
