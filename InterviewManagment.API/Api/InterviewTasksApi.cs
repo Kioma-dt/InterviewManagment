@@ -52,7 +52,7 @@ namespace InterviewManagment.API.Api
         }
 
 
-        //[Authorize]
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<IEnumerable<InterviewTaskResponse>>>, 
                 UnauthorizedHttpResult,
@@ -75,6 +75,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<InterviewTaskResponse>>,
                 UnauthorizedHttpResult,
@@ -101,6 +102,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Created<Success<InterviewTaskResponse>>,
                 UnauthorizedHttpResult,
@@ -128,6 +130,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<InterviewTaskResponse>>,
                 UnauthorizedHttpResult,
@@ -159,6 +162,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<NoContent,
                 UnauthorizedHttpResult,

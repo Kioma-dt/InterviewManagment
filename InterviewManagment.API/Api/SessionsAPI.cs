@@ -1,5 +1,6 @@
 ﻿using InterviewManagment.API.Controllers;
 using InterviewManagment.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -76,7 +77,7 @@ namespace InterviewManagment.API.Api
             return groups;
         }
 
-
+        [Authorize]
         public static async Task<
             Results<Ok<Success<IEnumerable<SessionResponse>>>,
                 UnauthorizedHttpResult,
@@ -97,6 +98,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize]
         public static async Task<
             Results<Ok<Success<IEnumerable<SessionResponse>>>,
                 UnauthorizedHttpResult,
@@ -117,6 +119,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize]
         public static async Task<
            Results<Ok<Success<IEnumerable<SessionResponse>>>,
                UnauthorizedHttpResult,
@@ -137,6 +140,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize]
         public static async Task<
             Results<Ok<Success<SessionResponse>>,
                 UnauthorizedHttpResult,
@@ -163,6 +167,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Created<Success<SessionResponse>>,
                 UnauthorizedHttpResult,
@@ -194,6 +199,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<SessionResponse>>, 
                 UnauthorizedHttpResult,
@@ -224,6 +230,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
            Results<Ok<Success<SessionResponse>>,
                UnauthorizedHttpResult,
@@ -255,6 +262,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<IEnumerable<InterviewTaskResponse>>>,
                 UnauthorizedHttpResult,
@@ -285,6 +293,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<InterviewTaskResponse>>,
                 UnauthorizedHttpResult,

@@ -142,6 +142,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<Ok<Success<SlotResponse>>, UnauthorizedHttpResult,
                 ForbidHttpResult, 
@@ -172,6 +173,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "interviewer, admin")]
         public static async Task<
             Results<NoContent,
                 UnauthorizedHttpResult,
@@ -197,6 +199,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "candidate, admin")]
         public static async Task<
             Results<Ok<Success<SlotResponse>>, 
                 UnauthorizedHttpResult,
@@ -228,6 +231,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles = "candidate, admin")]
         public static async Task<
             Results<Ok<Success<SlotResponse>>,
                 UnauthorizedHttpResult,
