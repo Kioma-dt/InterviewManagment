@@ -78,7 +78,8 @@ namespace InterviewManagment.API
 
             builder.Services.AddMyControllers()
                 .AddRepositories()
-                .AddFactories();
+                .AddFactories()
+                .AddHashes();
 
             var app = builder.Build();
 

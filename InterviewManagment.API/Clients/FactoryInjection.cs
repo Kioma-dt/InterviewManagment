@@ -8,6 +8,10 @@ namespace InterviewManagment.API.Clients
         public static IServiceCollection AddFactories(this
             IServiceCollection services)
         {
+            services.AddScoped<IUserCreator, AdminCreator>();
+            services.AddScoped<IUserCreator, DefaultUserCreator>();
+            services.AddScoped<IUserCreator, CandidateCreator>();
+            services.AddScoped<IUserCreator, InterviewerCreator>();
             services.AddScoped<IUsersFactory, UsersFactory>();
             return services;
         }

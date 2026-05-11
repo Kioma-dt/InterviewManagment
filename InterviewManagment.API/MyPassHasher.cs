@@ -2,22 +2,22 @@
 
 namespace InterviewManagment.API
 {
-    public class MyPassHasher
-    {
-        static PasswordHasher<string> hasher = new();
+    //public class MyPassHasher
+    //{
+    //    static PasswordHasher<string> hasher = new();
 
-        public static string HashPassword(string password)
-        {
-            return hasher.HashPassword(null!, password);
-        }
+    //    public static string HashPassword(string password)
+    //    {
+    //        return hasher.HashPassword(null!, password);
+    //    }
 
-        public static bool VerifyPassword(string hash, string password)
-        {
-            return hasher.VerifyHashedPassword(
-                null!,
-                hash,
-                password)
-                == PasswordVerificationResult.Success;
-        }
-    }
+    //    public static bool VerifyPassword(string hash, string password)
+    //    {
+    //        return hasher.VerifyHashedPassword(
+    //            null!,
+    //            hash,
+    //            password)
+    //            == PasswordVerificationResult.Success;
+    //    }
+    //}
 }

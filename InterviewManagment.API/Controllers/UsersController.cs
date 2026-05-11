@@ -1,4 +1,5 @@
 ﻿using InterviewManagment.API.Clients.Factories.Abstractions;
+using InterviewManagment.API.Clients.Hashers.Abstractions;
 using InterviewManagment.API.Clients.Repositories.Abstractions;
 using InterviewManagment.Models.InterviewTaskFilters;
 
@@ -15,13 +16,13 @@ namespace InterviewManagment.API.Controllers
         ICandidatesRepository candidatesRepository,
         IInterviewersRepository interviewersRepository,
         IUsersFactory usersFactory,
-        IConfiguration config)
+        IConfiguration config,
+        IPasswordHasher hasher)
     {
         private readonly IUserRepository _usersRepository = usersRepository;
-        private readonly ICandidatesRepository _candidatesRepository = candidatesRepository;
-        private readonly IInterviewersRepository _interviewersRepository = interviewersRepository;
         private readonly IUsersFactory _usersFactory = usersFactory;
         private readonly IConfiguration _config = config;
+        private readonly IPasswordHasher _passwordHasher = hasher;
 
         public async Task<User> Register(UserRegisterRequest request)
         {
@@ -36,18 +37,7 @@ namespace InterviewManagment.API.Controllers
                 request.Password,
                 request.Role);
 
-            if (user is Candidate candidate)
-            {
-                await _candidatesRepository.Add(candidate);
-            }
-            else if(user is Interviewer interviewer)
-            {
-                await _interviewersRepository.Add(interviewer);
-            }
-            else
-            {
-                await _usersRepository.Add(user);
-            }
+            await _usersRepository.Add(user);
 
             return user;
 
@@ -62,9 +52,9 @@ namespace InterviewManagment.API.Controllers
                 throw new ArgumentException($"No User With Name {request.Name}");
             }
 
-            var passHash = MyPassHasher.HashPassword(request.Password);
-            if (!MyPassHasher.VerifyPassword(
-                 user.PasswordHash,
+            var passHash = _passwordHasher.Hash(request.Password);
+            if (!_passwordHasher.Verify(
+                 user.PasswordHash ?? String.Empty,
                  request.Password))
             {
                 throw new ArgumentException("Wrong Password");
@@ -79,6 +69,7 @@ namespace InterviewManagment.API.Controllers
             var key = new SymmetricSecurityKey(
                             Encoding.UTF8.GetBytes(
                                 _config.GetValue<string>("TOKEN_KEY")
+                                ?? String.Empty
                                 ));
 
             var jwt = new JwtSecurityToken(
@@ -89,7 +80,7 @@ namespace InterviewManagment.API.Controllers
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
             var encodedJwt = new JwtSecurityTokenHandler().WriteToken(jwt);
 
-            return new(encodedJwt, user.Name, user.Role.ToString());
+            return new(encodedJwt, user.Name ?? String.Empty, user.Role.ToString());
         }
 
     }
