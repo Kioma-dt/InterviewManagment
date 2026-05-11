@@ -84,7 +84,7 @@ namespace InterviewManagment.DataAccess.Migrations
                         {
                             t.HasCheckConstraint("CK_DifficultyLevel_LeftBorder", "`DifficultyLevel` >= 0");
 
-                            t.HasCheckConstraint("CK_DifficultyLevel_RightBorder", "`DifficultyLevel` <= 0");
+                            t.HasCheckConstraint("CK_DifficultyLevel_RightBorder", "`DifficultyLevel` <= 10");
                         });
                 });
 

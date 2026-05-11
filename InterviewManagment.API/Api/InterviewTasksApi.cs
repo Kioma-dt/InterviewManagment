@@ -6,6 +6,7 @@ using System.Globalization;
 using InterviewManagment.Models.Responses;
 using InterviewManagment.Models.Entities;
 using InterviewManagment.API.Controllers;
+using Microsoft.AspNetCore.Authorization;
 
 namespace InterviewManagment.API.Api
 {
@@ -52,7 +53,7 @@ namespace InterviewManagment.API.Api
         }
 
 
-
+        [Authorize]
         public static async Task<
             Results<Ok<Success<IEnumerable<InterviewTask>>>, InternalServerError<Status>>
         > HandleGetAll(

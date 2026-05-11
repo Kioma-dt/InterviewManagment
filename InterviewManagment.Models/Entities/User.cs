@@ -7,6 +7,21 @@ using System.Threading.Tasks;
 namespace InterviewManagment.Models.Entities
 {
     public enum UserRole { Admin, Interviwer, Candidate}
+
+    public static class StringToUserRoleExtender
+    {
+        public static UserRole ToUserRole(this string? str)
+        {
+            return str?.ToLower() switch
+            {
+                "admin" => UserRole.Admin,
+                "interviwer" => UserRole.Interviwer,
+                "candidate" => UserRole.Candidate,
+                _ => throw new ArgumentException("Wrong Role Format")
+            };
+        }
+    }
+
     public class User : Entity
     {
         public User () { }
