@@ -13,8 +13,6 @@ using System.Text;
 namespace InterviewManagment.API.Controllers
 {
     public class UsersController(IUserRepository usersRepository,
-        ICandidatesRepository candidatesRepository,
-        IInterviewersRepository interviewersRepository,
         IUsersFactory usersFactory,
         IConfiguration config,
         IPasswordHasher hasher)
@@ -24,7 +22,7 @@ namespace InterviewManagment.API.Controllers
         private readonly IConfiguration _config = config;
         private readonly IPasswordHasher _passwordHasher = hasher;
 
-        public async Task<User> Register(UserRegisterRequest request)
+        public async Task<UserResponse> Register(UserRegisterRequest request)
         {
             var dbUser = await _usersRepository.GetByName(request.Name);
 
@@ -39,11 +37,12 @@ namespace InterviewManagment.API.Controllers
 
             await _usersRepository.Add(user);
 
-            return user;
+            return new UserResponse(user.Name,
+                user.Role.ToString());
 
         }
         
-        public async Task<UserToken> Login(UserLoginRequest request)
+        public async Task<UserTokenResponse> Login(UserLoginRequest request)
         {
             var user = await _usersRepository.GetByName(request.Name);
 

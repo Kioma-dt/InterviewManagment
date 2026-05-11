@@ -11,7 +11,7 @@ namespace InterviewManagment.API.Controllers
         private readonly ICandidatesRepository _candidatesRepository = candidatesRepository;
         private readonly IInterviewersRepository _interviewersRepository = interviewersRepository;
 
-        public async Task<AvailabilitySlot> BookSlot(Guid slotId, Guid candidateId)
+        public async Task<SlotResponse> BookSlot(Guid slotId, Guid candidateId)
         {
             var slot = await _availibilitySlotsRepository.GetById(slotId);
 
@@ -34,10 +34,14 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Update(slot);
 
-            return slot;
+            return new SlotResponse(slot.InterviewerId,
+                slot.CandidateId,
+                slot.StartTime,
+                slot.EndTime,
+                slot.IsBooked);
         }
 
-        public async Task<AvailabilitySlot> UnBookSlot(Guid slotId)
+        public async Task<SlotResponse> UnBookSlot(Guid slotId)
         {
             var slot = await _availibilitySlotsRepository.GetById(slotId);
 
@@ -53,15 +57,31 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Update(slot);
 
-            return slot;
+            return new SlotResponse(slot.InterviewerId,
+                slot.CandidateId,
+                slot.StartTime,
+                slot.EndTime,
+                slot.IsBooked);
         }
 
-        public async Task<IEnumerable<AvailabilitySlot>> GetAll()
+        public async Task<IEnumerable<SlotResponse>> GetAll()
         {
-            return await _availibilitySlotsRepository.GetAll();
+            var slots =  await _availibilitySlotsRepository.GetAll();
+            var response  = new List<SlotResponse>();
+
+            foreach (var slot in slots) 
+            {
+                response.Add(new SlotResponse(slot.InterviewerId,
+                    slot.CandidateId,
+                    slot.StartTime,
+                    slot.EndTime,
+                    slot.IsBooked));
+            }
+
+            return response;
         }
 
-        public async Task<AvailabilitySlot> Create(CreateAvailabilitySlotRequest request)
+        public async Task<SlotResponse> Create(CreateAvailabilitySlotRequest request)
         {
             var interviewer = await _interviewersRepository.GetById(request.InterviewerId);
 
@@ -76,10 +96,14 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Add(availabilitySlot);
 
-            return availabilitySlot;
+            return new SlotResponse(availabilitySlot.InterviewerId,
+                null,
+                availabilitySlot.StartTime,
+                availabilitySlot.EndTime,
+                availabilitySlot.IsBooked);
         }
 
-        public async Task<AvailabilitySlot> GetById(Guid availabilitySlotId)
+        public async Task<SlotResponse> GetById(Guid availabilitySlotId)
         {
             var entity = await _availibilitySlotsRepository.GetById(availabilitySlotId);
 
@@ -88,9 +112,13 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Availability Slot With Id {availabilitySlotId}");
             }
 
-            return entity;
+            return new SlotResponse(entity.InterviewerId,
+                entity.CandidateId,
+                entity.StartTime,
+                entity.EndTime,
+                entity.IsBooked);
         }
-        public async Task<AvailabilitySlot> Update(Guid id, UpdateAvailabilitySlotRequest request)
+        public async Task<SlotResponse> Update(Guid id, UpdateAvailabilitySlotRequest request)
         {
             var entity = await _availibilitySlotsRepository.GetById(id);
 
@@ -107,7 +135,11 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Update(entity);
 
-            return entity;
+            return new SlotResponse(entity.InterviewerId,
+                entity.CandidateId,
+                entity.StartTime,
+                entity.EndTime,
+                entity.IsBooked);
         }
 
         public async Task Delete(Guid availabilitySlotId)

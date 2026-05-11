@@ -2,11 +2,10 @@
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel;
 using System.Globalization;
-
-using InterviewManagment.Models.Responses;
 using InterviewManagment.Models.Entities;
 using InterviewManagment.API.Controllers;
 using Microsoft.AspNetCore.Authorization;
+using InterviewManagment.Models.Responses.Generic;
 
 namespace InterviewManagment.API.Api
 {
@@ -55,7 +54,10 @@ namespace InterviewManagment.API.Api
 
         //[Authorize]
         public static async Task<
-            Results<Ok<Success<IEnumerable<InterviewTask>>>, InternalServerError<Status>>
+            Results<Ok<Success<IEnumerable<InterviewTaskResponse>>>, 
+                UnauthorizedHttpResult,
+                ForbidHttpResult,
+                InternalServerError<Status>>
         > HandleGetAll(
             [FromServices] InterviewTasksController controller,
             [FromQuery] int? difficultyLevel,
@@ -65,7 +67,7 @@ namespace InterviewManagment.API.Api
             {
                 var response = await controller.GetWtihFilters(difficultyLevel, theme);
                 return TypedResults.Ok(
-                    new Success<IEnumerable<InterviewTask>>(200, "success", response));
+                    new Success<IEnumerable<InterviewTaskResponse>>(200, "success", response));
             }
             catch (Exception e)
             {
@@ -74,7 +76,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Ok<Success<InterviewTask>>, BadRequest<Status>, InternalServerError<Status>>
+            Results<Ok<Success<InterviewTaskResponse>>,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleGetById(
             [FromServices] InterviewTasksController controller,
             Guid id)
@@ -83,7 +89,7 @@ namespace InterviewManagment.API.Api
             {
                 var response = await controller.GetById(id);
                 return TypedResults.Ok(
-                    new Success<InterviewTask>(200, "success", response));
+                    new Success<InterviewTaskResponse>(200, "success", response));
             }
             catch (NoEntityExcepion e)
             {
@@ -96,7 +102,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Created<Success<InterviewTask>>, InternalServerError<Status>>
+            Results<Created<Success<InterviewTaskResponse>>,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleCreate(
             [FromServices] InterviewTasksController controller,
             [FromBody] CreateInterviewTaskRequest request)
@@ -106,28 +116,9 @@ namespace InterviewManagment.API.Api
                var interviewTask =  await controller.Create(request);
                 return TypedResults.Created(
                     "Interview Task",
-                    new Success<InterviewTask>(201, "created", interviewTask));
+                    new Success<InterviewTaskResponse>(201, "created", interviewTask));
             }
-            catch (Exception e)
-            {
-                return TypedResults.InternalServerError(new Status(500, e.Message));
-            }
-        }
-
-        public static async Task<
-            Results<Ok<Success<InterviewTask>>, BadRequest<Status>, InternalServerError<Status>>
-        > HandleUpdate(
-            [FromServices] InterviewTasksController controller,
-            [FromBody] UpdateInterviewTaskRequest request,
-            Guid id)
-        {
-            try
-            {
-                var interviewTask = await controller.Update(id, request);
-                return TypedResults.Ok(
-                    new Success<InterviewTask>(200, "success", interviewTask));
-            }
-            catch (NoEntityExcepion e)
+            catch (ArgumentException e)
             {
                 return TypedResults.BadRequest(new Status(400, e.Message));
             }
@@ -138,7 +129,42 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<NoContent, BadRequest<Status>, InternalServerError<Status>>
+            Results<Ok<Success<InterviewTaskResponse>>,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>,
+                InternalServerError<Status>>
+        > HandleUpdate(
+            [FromServices] InterviewTasksController controller,
+            [FromBody] UpdateInterviewTaskRequest request,
+            Guid id)
+        {
+            try
+            {
+                var interviewTask = await controller.Update(id, request);
+                return TypedResults.Ok(
+                    new Success<InterviewTaskResponse>(200, "success", interviewTask));
+            }
+            catch (NoEntityExcepion e)
+            {
+                return TypedResults.BadRequest(new Status(400, e.Message));
+            }
+            catch (ArgumentException e)
+            {
+                return TypedResults.BadRequest(new Status(400, e.Message));
+            }
+            catch (Exception e)
+            {
+                return TypedResults.InternalServerError(new Status(500, e.Message));
+            }
+        }
+
+        public static async Task<
+            Results<NoContent,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleDelete(
             [FromServices] InterviewTasksController controller,
             Guid id)

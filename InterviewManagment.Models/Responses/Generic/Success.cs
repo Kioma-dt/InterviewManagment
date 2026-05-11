@@ -6,7 +6,7 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace InterviewManagment.Models.Responses
+namespace InterviewManagment.Models.Responses.Generic
 {
     public sealed record Success<T>(ushort code, string message, T data)
     {

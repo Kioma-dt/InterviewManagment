@@ -1,6 +1,6 @@
 ﻿using System.Net;
 
-namespace InterviewManagment.Models.Responses
+namespace InterviewManagment.Models.Responses.Generic
 {
     public sealed record Status(ushort code, string message)
     {

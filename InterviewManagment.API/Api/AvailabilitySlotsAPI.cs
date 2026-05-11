@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using InterviewManagment.API.Controllers;
+using InterviewManagment.Models.Responses.Generic;
 
 namespace InterviewManagment.API.Api
 {
@@ -61,9 +62,11 @@ namespace InterviewManagment.API.Api
         }
 
 
-
         public static async Task<
-            Results<Ok<Success<IEnumerable<AvailabilitySlot>>>, InternalServerError<Status>>
+            Results<Ok<Success<IEnumerable<SlotResponse>>>, 
+                UnauthorizedHttpResult,
+                ForbidHttpResult,
+                InternalServerError<Status>>
         > HandleGetAll(
             [FromServices] AvailabilitySlotsController controller)
         {
@@ -71,7 +74,7 @@ namespace InterviewManagment.API.Api
             {
                 var response = await controller.GetAll();
                 return TypedResults.Ok(
-                    new Success<IEnumerable<AvailabilitySlot>>(200, "success", response));
+                    new Success<IEnumerable<SlotResponse>>(200, "success", response));
             }
             catch (Exception e)
             {
@@ -80,7 +83,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Ok<Success<AvailabilitySlot>>, BadRequest<Status>, InternalServerError<Status>>
+            Results<Ok<Success<SlotResponse>>,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleGetById(
             [FromServices] AvailabilitySlotsController controller,
             Guid id)
@@ -89,7 +96,7 @@ namespace InterviewManagment.API.Api
             {
                 var response = await controller.GetById(id);
                 return TypedResults.Ok(
-                    new Success<AvailabilitySlot>(200, "success", response));
+                    new Success<SlotResponse>(200, "success", response));
             }
             catch (NoEntityExcepion e)
             {
@@ -102,7 +109,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Created<Success<AvailabilitySlot>>, BadRequest<Status>, InternalServerError<Status>>
+            Results<Created<Success<SlotResponse>>,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleCreate(
             [FromServices] AvailabilitySlotsController controller,
             [FromBody] CreateAvailabilitySlotRequest request)
@@ -112,7 +123,7 @@ namespace InterviewManagment.API.Api
                 var slot = await controller.Create(request);
                 return TypedResults.Created(
                     "Interview Task",
-                    new Success<AvailabilitySlot>(201, "created", slot));
+                    new Success<SlotResponse>(201, "created", slot));
             }
             catch (ArgumentException e)
             {
@@ -125,7 +136,10 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Ok<Success<AvailabilitySlot>>, BadRequest<Status>, InternalServerError<Status>>
+            Results<Ok<Success<SlotResponse>>, UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>,
+                InternalServerError<Status>>
         > HandleUpdate(
             [FromServices] AvailabilitySlotsController controller,
             [FromBody] UpdateAvailabilitySlotRequest request,
@@ -135,7 +149,7 @@ namespace InterviewManagment.API.Api
             {
                 var slot = await controller.Update(id, request);
                 return TypedResults.Ok(
-                    new Success<AvailabilitySlot>(200, "success", slot));
+                    new Success<SlotResponse>(200, "success", slot));
             }
             catch (NoEntityExcepion e)
             {
@@ -152,7 +166,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<NoContent, BadRequest<Status>, InternalServerError<Status>>
+            Results<NoContent,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleDelete(
             [FromServices] AvailabilitySlotsController controller,
             Guid id)
@@ -173,7 +191,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Ok<Success<AvailabilitySlot>>, BadRequest<Status>, InternalServerError<Status>>
+            Results<Ok<Success<SlotResponse>>, 
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleBook(
             [FromServices] AvailabilitySlotsController controller,
             Guid candidateId,
@@ -183,7 +205,7 @@ namespace InterviewManagment.API.Api
             {
                 var slot = await controller.BookSlot(slotId, candidateId);
                 return TypedResults.Ok(
-                    new Success<AvailabilitySlot>(200, "success", slot));
+                    new Success<SlotResponse>(200, "success", slot));
             }
             catch (NoEntityExcepion e)
             {
@@ -200,7 +222,11 @@ namespace InterviewManagment.API.Api
         }
 
         public static async Task<
-            Results<Ok<Success<AvailabilitySlot>>, BadRequest<Status>, InternalServerError<Status>>
+            Results<Ok<Success<SlotResponse>>,
+                UnauthorizedHttpResult,
+                ForbidHttpResult, 
+                BadRequest<Status>, 
+                InternalServerError<Status>>
         > HandleUnBook(
             [FromServices] AvailabilitySlotsController controller,
             Guid slotId)
@@ -209,7 +235,7 @@ namespace InterviewManagment.API.Api
             {
                 var slot = await controller.UnBookSlot(slotId);
                 return TypedResults.Ok(
-                    new Success<AvailabilitySlot>(200, "success", slot));
+                    new Success<SlotResponse>(200, "success", slot));
             }
             catch (NoEntityExcepion e)
             {

@@ -1,4 +1,5 @@
 ﻿using InterviewManagment.API.Clients.Repositories.Abstractions;
+using InterviewManagment.Models.Entities;
 
 namespace InterviewManagment.API.Controllers
 {
@@ -12,21 +13,61 @@ namespace InterviewManagment.API.Controllers
         private readonly IInterviewersRepository _interviewersRepository = interviewersRepository;
         private readonly IInterviewTasksRepository _interviewTasksRepository = interviewTasksRepository;
 
-        public async Task<IEnumerable<Session>> GetAll()
+        public async Task<IEnumerable<SessionResponse>> GetAll()
         {
-            return await _sessionsRepository.GetAll();
+            var sessions = await _sessionsRepository.GetAll();
+            var response = new List<SessionResponse>();
+
+            foreach (var session in sessions) 
+            {
+                response.Add(new SessionResponse(session.InterviewerId,
+                    session.CandidateId,
+                    session.StartTime,
+                    session.EndTime,
+                    session.IsActive,
+                    session.IsCompleted,
+                    session.InterviewResult));
+            }
+            return response;
         }
 
-        public async Task<IEnumerable<Session>> GetActive()
+        public async Task<IEnumerable<SessionResponse>> GetActive()
         {
-            return await _sessionsRepository.GetActive();
+            var sessions = await _sessionsRepository.GetActive();
+            var response = new List<SessionResponse>();
+
+            foreach (var session in sessions)
+            {
+                response.Add(new SessionResponse(session.InterviewerId,
+                    session.CandidateId,
+                    session.StartTime,
+                    session.EndTime,
+                    session.IsActive,
+                    session.IsCompleted,
+                    session.InterviewResult));
+            }
+            return response;
         }
-        public async Task<IEnumerable<Session>> GetCompleted()
+        public async Task<IEnumerable<SessionResponse>> GetCompleted()
         {
-            return await _sessionsRepository.GetCompleted();
+            var sessions =  await _sessionsRepository.GetCompleted();
+
+            var response = new List<SessionResponse>();
+
+            foreach (var session in sessions)
+            {
+                response.Add(new SessionResponse(session.InterviewerId,
+                    session.CandidateId,
+                    session.StartTime,
+                    session.EndTime,
+                    session.IsActive,
+                    session.IsCompleted,
+                    session.InterviewResult));
+            }
+            return response;
         }
 
-        public async Task<IEnumerable<InterviewTask>> GetInterviewTasks(Guid id)
+        public async Task<IEnumerable<InterviewTaskResponse>> GetInterviewTasks(Guid id)
         {
             var session = await _sessionsRepository.GetById(id);
 
@@ -35,27 +76,37 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Session Wtih Id {id}");
             }
 
-            return await _sessionsRepository.GetInreviewTasks(id);
-        }
+            var tasks =  await _sessionsRepository.GetInreviewTasks(id);
+            var response = new List<InterviewTaskResponse>();
 
-        public async Task<InterviewResult> GetResult(Guid id)
-        {
-            var session = await _sessionsRepository.GetById(id);
-
-            if (session is null)
+            foreach (var interviewTask in tasks)
             {
-                throw new NoEntityExcepion($"No Session Wtih Id {id}");
+                response.Add(new InterviewTaskResponse(interviewTask.Content,
+                    interviewTask.DifficultyLevel,
+                    interviewTask.Theme));
             }
 
-            if (session.InterviewResult is null)
-            {
-                throw new ArgumentException($"No Session Results");
-            }
-
-            return session.InterviewResult;
+            return response;
         }
 
-        public async Task<Session> Create(CreateSessionRequest request)
+        //public async Task<InterviewResult> GetResult(Guid id)
+        //{
+        //    var session = await _sessionsRepository.GetById(id);
+
+        //    if (session is null)
+        //    {
+        //        throw new NoEntityExcepion($"No Session Wtih Id {id}");
+        //    }
+
+        //    if (session.InterviewResult is null)
+        //    {
+        //        throw new ArgumentException($"No Session Results");
+        //    }
+
+        //    return session.InterviewResult;
+        //}
+
+        public async Task<SessionResponse> Create(CreateSessionRequest request)
         {
             var interviewer = await _interviewersRepository.GetById(request.InterviewerId);
 
@@ -76,10 +127,16 @@ namespace InterviewManagment.API.Controllers
 
             await _sessionsRepository.Add(session);
 
-            return session;
+            return new SessionResponse(session.InterviewerId,
+                    session.CandidateId,
+                    session.StartTime,
+                    session.EndTime,
+                    session.IsActive,
+                    session.IsCompleted,
+                    session.InterviewResult);
         }
 
-        public async Task<Session> GetById(Guid id)
+        public async Task<SessionResponse> GetById(Guid id)
         {
             var entity = await _sessionsRepository.GetById(id);
 
@@ -88,10 +145,16 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Session With Id {id}");
             }
 
-            return entity;
+            return new SessionResponse(entity.InterviewerId,
+                    entity.CandidateId,
+                    entity.StartTime,
+                    entity.EndTime,
+                    entity.IsActive,
+                    entity.IsCompleted,
+                    entity.InterviewResult);
         }
 
-        public async Task<Session> Start(Guid id)
+        public async Task<SessionResponse> Start(Guid id)
         {
             var session = await _sessionsRepository.GetById(id);
 
@@ -103,10 +166,16 @@ namespace InterviewManagment.API.Controllers
             session.Start();
             await _sessionsRepository.Update(session);
 
-            return session;
+            return new SessionResponse(session.InterviewerId,
+                    session.CandidateId,
+                    session.StartTime,
+                    session.EndTime,
+                    session.IsActive,
+                    session.IsCompleted,
+                    session.InterviewResult);
         }
 
-        public async Task<Session> End(Guid id, InterviewResult results)
+        public async Task<SessionResponse> End(Guid id, InterviewResult results)
         {
             var session = await _sessionsRepository.GetById(id);
 
@@ -118,10 +187,16 @@ namespace InterviewManagment.API.Controllers
             session.End(results);
             await _sessionsRepository.Update(session);
 
-            return session;
+            return new SessionResponse(session.InterviewerId,
+                    session.CandidateId,
+                    session.StartTime,
+                    session.EndTime,
+                    session.IsActive,
+                    session.IsCompleted,
+                    session.InterviewResult);
         }
 
-        public async Task<InterviewTask> AddTask(Guid id, Guid taskId)
+        public async Task<InterviewTaskResponse> AddTask(Guid id, Guid taskId)
         {
             var session = await _sessionsRepository.GetById(id);
 
@@ -139,7 +214,9 @@ namespace InterviewManagment.API.Controllers
 
             await _sessionsRepository.AddInterviewTask(id, task);
 
-            return task;
+            return new InterviewTaskResponse(task.Content,
+                    task.DifficultyLevel,
+                    task.Theme);
         }
     }
 }
