@@ -184,6 +184,10 @@ namespace InterviewManagment.API.Api
             {
                 return TypedResults.BadRequest(new Status(400, e.Message));
             }
+            catch (NoEntityExcepion e)
+            {
+                return TypedResults.BadRequest(new Status(400, e.Message));
+            }
             catch (Exception e)
             {
                 return TypedResults.InternalServerError(new Status(500, e.Message));
@@ -228,7 +232,7 @@ namespace InterviewManagment.API.Api
                InternalServerError<Status>>
        > HandleEnd(
            [FromServices] SessionsController controller,
-           [FromBody] InterviewResult result,
+           [FromBody] InterviewResultRequest result,
            Guid id)
         {
             try

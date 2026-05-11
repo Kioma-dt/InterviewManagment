@@ -26,7 +26,8 @@ namespace InterviewManagment.API.Controllers
 
             foreach (var interviewTask in interviews) 
             {
-                response.Add(new InterviewTaskResponse(interviewTask.Content,
+                response.Add(new InterviewTaskResponse(interviewTask.Id,
+                    interviewTask.Content,
                     interviewTask.DifficultyLevel,
                     interviewTask.Theme));
             }
@@ -42,7 +43,8 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Interview Task With Id {interviewTaskId}");
             }
 
-            return new InterviewTaskResponse(entity.Content,
+            return new InterviewTaskResponse(entity.Id,
+                entity.Content,
                     entity.DifficultyLevel,
                     entity.Theme);
         }
@@ -59,7 +61,8 @@ namespace InterviewManagment.API.Controllers
                 request.Theme);
             await _interviewTasksRepository.Add(interviewTask);
 
-            return new InterviewTaskResponse(interviewTask.Content,
+            return new InterviewTaskResponse(interviewTask.Id,
+                interviewTask.Content,
                      interviewTask.DifficultyLevel,
                      interviewTask.Theme);
         }
@@ -84,7 +87,8 @@ namespace InterviewManagment.API.Controllers
 
             await _interviewTasksRepository.Update(entity);
 
-            return new InterviewTaskResponse(entity.Content,
+            return new InterviewTaskResponse(entity.Id,
+                entity.Content,
                     entity.DifficultyLevel,
                     entity.Theme);
         }

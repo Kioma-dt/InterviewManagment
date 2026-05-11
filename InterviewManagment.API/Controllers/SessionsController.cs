@@ -20,13 +20,14 @@ namespace InterviewManagment.API.Controllers
 
             foreach (var session in sessions) 
             {
-                response.Add(new SessionResponse(session.InterviewerId,
+                response.Add(new SessionResponse( session.Id,
+                    session.InterviewerId,
                     session.CandidateId,
                     session.StartTime,
                     session.EndTime,
                     session.IsActive,
                     session.IsCompleted,
-                    session.InterviewResult));
+                    new(session.InterviewResult)));
             }
             return response;
         }
@@ -38,13 +39,14 @@ namespace InterviewManagment.API.Controllers
 
             foreach (var session in sessions)
             {
-                response.Add(new SessionResponse(session.InterviewerId,
+                response.Add(new SessionResponse(session.Id,
+                    session.InterviewerId,
                     session.CandidateId,
                     session.StartTime,
                     session.EndTime,
                     session.IsActive,
                     session.IsCompleted,
-                    session.InterviewResult));
+                    new(session.InterviewResult)));
             }
             return response;
         }
@@ -56,13 +58,14 @@ namespace InterviewManagment.API.Controllers
 
             foreach (var session in sessions)
             {
-                response.Add(new SessionResponse(session.InterviewerId,
+                response.Add(new SessionResponse(session.Id,
+                    session.InterviewerId,
                     session.CandidateId,
                     session.StartTime,
                     session.EndTime,
                     session.IsActive,
                     session.IsCompleted,
-                    session.InterviewResult));
+                    new(session.InterviewResult)));
             }
             return response;
         }
@@ -81,7 +84,8 @@ namespace InterviewManagment.API.Controllers
 
             foreach (var interviewTask in tasks)
             {
-                response.Add(new InterviewTaskResponse(interviewTask.Content,
+                response.Add(new InterviewTaskResponse(interviewTask.Id,
+                    interviewTask.Content,
                     interviewTask.DifficultyLevel,
                     interviewTask.Theme));
             }
@@ -127,13 +131,14 @@ namespace InterviewManagment.API.Controllers
 
             await _sessionsRepository.Add(session);
 
-            return new SessionResponse(session.InterviewerId,
+            return new SessionResponse(session.Id,
+                session.InterviewerId,
                     session.CandidateId,
                     session.StartTime,
                     session.EndTime,
                     session.IsActive,
                     session.IsCompleted,
-                    session.InterviewResult);
+                    new(session.InterviewResult));
         }
 
         public async Task<SessionResponse> GetById(Guid id)
@@ -145,13 +150,14 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Session With Id {id}");
             }
 
-            return new SessionResponse(entity.InterviewerId,
+            return new SessionResponse(entity.Id,
+                entity.InterviewerId,
                     entity.CandidateId,
                     entity.StartTime,
                     entity.EndTime,
                     entity.IsActive,
                     entity.IsCompleted,
-                    entity.InterviewResult);
+                    new(entity.InterviewResult));
         }
 
         public async Task<SessionResponse> Start(Guid id)
@@ -163,19 +169,23 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Session Wtih Id {id}");
             }
 
-            session.Start();
+            if (!session.Start())
+            {
+                throw new ArgumentException("Can't Start Session");
+            }
             await _sessionsRepository.Update(session);
 
-            return new SessionResponse(session.InterviewerId,
+            return new SessionResponse(session.Id,
+                session.InterviewerId,
                     session.CandidateId,
                     session.StartTime,
                     session.EndTime,
                     session.IsActive,
                     session.IsCompleted,
-                    session.InterviewResult);
+                    new(session.InterviewResult));
         }
 
-        public async Task<SessionResponse> End(Guid id, InterviewResult results)
+        public async Task<SessionResponse> End(Guid id, InterviewResultRequest results)
         {
             var session = await _sessionsRepository.GetById(id);
 
@@ -184,16 +194,20 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Session Wtih Id {id}");
             }
 
-            session.End(results);
+            if (!session.End(new InterviewResult(results.SoftSkils, results.HardSkils, results.IsHired)))
+            {
+                throw new ArgumentException("Can't Start Session");
+            }
             await _sessionsRepository.Update(session);
 
-            return new SessionResponse(session.InterviewerId,
+            return new SessionResponse(session.Id,
+                session.InterviewerId,
                     session.CandidateId,
                     session.StartTime,
                     session.EndTime,
                     session.IsActive,
                     session.IsCompleted,
-                    session.InterviewResult);
+                    new(session.InterviewResult));
         }
 
         public async Task<InterviewTaskResponse> AddTask(Guid id, Guid taskId)
@@ -214,7 +228,8 @@ namespace InterviewManagment.API.Controllers
 
             await _sessionsRepository.AddInterviewTask(id, task);
 
-            return new InterviewTaskResponse(task.Content,
+            return new InterviewTaskResponse(task.Id,
+                task.Content,
                     task.DifficultyLevel,
                     task.Theme);
         }

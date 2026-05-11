@@ -37,7 +37,8 @@ namespace InterviewManagment.API.Controllers
 
             await _usersRepository.Add(user);
 
-            return new UserResponse(user.Name,
+            return new UserResponse(user.Id,
+                user.Name,
                 user.Role.ToString());
 
         }
@@ -60,7 +61,7 @@ namespace InterviewManagment.API.Controllers
             }
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Role, user.Role.ToString()),
+                new Claim(ClaimTypes.Role, user.Role.ToString().ToLower()),
                 new Claim(ClaimTypes.Name, user.Name ?? String.Empty)
             };
 
@@ -79,7 +80,7 @@ namespace InterviewManagment.API.Controllers
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
             var encodedJwt = new JwtSecurityTokenHandler().WriteToken(jwt);
 
-            return new(encodedJwt, user.Name ?? String.Empty, user.Role.ToString());
+            return new(user.Id, encodedJwt, user.Name ?? String.Empty, user.Role.ToString());
         }
 
     }

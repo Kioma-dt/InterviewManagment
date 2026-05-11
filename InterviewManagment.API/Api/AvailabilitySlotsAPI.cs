@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using InterviewManagment.API.Controllers;
 using InterviewManagment.Models.Responses.Generic;
+using Microsoft.AspNetCore.Authorization;
 
 namespace InterviewManagment.API.Api
 {
@@ -24,7 +25,7 @@ namespace InterviewManagment.API.Api
                 .WithDescription("Returns availabilty slot by its id");
 
             groups
-                .MapPost("slots", InterviewTasksAPI.HandleCreate)
+                .MapPost("slots", AvailabilitySlotsAPI.HandleCreate)
                 .WithName("CreateAvailabilitySlot")
                 .WithDisplayName("Create Availability Slot")
                 .WithTags(["slots"])
@@ -61,7 +62,7 @@ namespace InterviewManagment.API.Api
             return groups;
         }
 
-
+        [Authorize]
         public static async Task<
             Results<Ok<Success<IEnumerable<SlotResponse>>>, 
                 UnauthorizedHttpResult,
@@ -82,6 +83,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize]
         public static async Task<
             Results<Ok<Success<SlotResponse>>,
                 UnauthorizedHttpResult,
@@ -108,6 +110,7 @@ namespace InterviewManagment.API.Api
             }
         }
 
+        [Authorize(Roles ="interviewer, admin")]
         public static async Task<
             Results<Created<Success<SlotResponse>>,
                 UnauthorizedHttpResult,
@@ -124,6 +127,10 @@ namespace InterviewManagment.API.Api
                 return TypedResults.Created(
                     "Interview Task",
                     new Success<SlotResponse>(201, "created", slot));
+            }
+            catch (NoEntityExcepion e)
+            {
+                return TypedResults.BadRequest(new Status(400, e.Message));
             }
             catch (ArgumentException e)
             {

@@ -48,10 +48,10 @@ namespace InterviewManagment.API.Clients.Repositories
             return await _entities.FirstOrDefaultAsync(x => x.Id == id);
         }
 
-        public Task Update(T entity)
+        public async Task Update(T entity)
         {
             _dbContext.Entry(entity).State = EntityState.Modified;
-            return Task.CompletedTask;
+            await _dbContext.SaveChangesAsync();
         }
     }
 }

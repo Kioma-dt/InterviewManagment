@@ -34,7 +34,8 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Update(slot);
 
-            return new SlotResponse(slot.InterviewerId,
+            return new SlotResponse(slot.Id,
+                slot.InterviewerId,
                 slot.CandidateId,
                 slot.StartTime,
                 slot.EndTime,
@@ -57,7 +58,8 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Update(slot);
 
-            return new SlotResponse(slot.InterviewerId,
+            return new SlotResponse(slot.Id,
+                slot.InterviewerId,
                 slot.CandidateId,
                 slot.StartTime,
                 slot.EndTime,
@@ -71,7 +73,8 @@ namespace InterviewManagment.API.Controllers
 
             foreach (var slot in slots) 
             {
-                response.Add(new SlotResponse(slot.InterviewerId,
+                response.Add(new SlotResponse(slot.Id,
+                    slot.InterviewerId,
                     slot.CandidateId,
                     slot.StartTime,
                     slot.EndTime,
@@ -96,7 +99,8 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Add(availabilitySlot);
 
-            return new SlotResponse(availabilitySlot.InterviewerId,
+            return new SlotResponse(availabilitySlot.Id,
+                availabilitySlot.InterviewerId,
                 null,
                 availabilitySlot.StartTime,
                 availabilitySlot.EndTime,
@@ -112,7 +116,8 @@ namespace InterviewManagment.API.Controllers
                 throw new NoEntityExcepion($"No Availability Slot With Id {availabilitySlotId}");
             }
 
-            return new SlotResponse(entity.InterviewerId,
+            return new SlotResponse(entity.Id,
+                entity.InterviewerId,
                 entity.CandidateId,
                 entity.StartTime,
                 entity.EndTime,
@@ -135,7 +140,8 @@ namespace InterviewManagment.API.Controllers
 
             await _availibilitySlotsRepository.Update(entity);
 
-            return new SlotResponse(entity.InterviewerId,
+            return new SlotResponse(entity.Id,
+                entity.InterviewerId,
                 entity.CandidateId,
                 entity.StartTime,
                 entity.EndTime,

@@ -11,10 +11,10 @@ namespace InterviewManagment.API.Clients.Repositories
 
         public async Task AddInterviewTask(Guid id, InterviewTask interviewTask)
         {
-            var session = _dbContext
+            var session = await _dbContext
                 .Sessions
                 .Include(x => x.InterviewTasks)
-                .FirstOrDefault(x => x.Id == id);
+                .FirstOrDefaultAsync(x => x.Id == id);
 
             if (session is not null)
             {

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace InterviewManagment.Models.Entities
 {
-    public enum UserRole { Admin, Interviwer, Candidate, Default}
+    public enum UserRole { Admin, Interviewer, Candidate, Default}
 
     public static class StringToUserRoleExtender
     {
@@ -15,7 +15,7 @@ namespace InterviewManagment.Models.Entities
             return str?.ToLower() switch
             {
                 "admin" => UserRole.Admin,
-                "interviwer" => UserRole.Interviwer,
+                "interviewer" => UserRole.Interviewer,
                 "candidate" => UserRole.Candidate,
                 "default" => UserRole.Default,
                 _ => throw new ArgumentException("Wrong Role Format")

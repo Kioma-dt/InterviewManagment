@@ -11,11 +11,11 @@ namespace InterviewManagment.Models.Entities
         List<Session> _sessions = new();
         List<AvailabilitySlot> _availabilitySlots = new();
         public Interviewer()
-            :base(null, null, UserRole.Interviwer)
+            :base(null, null, UserRole.Interviewer)
         { }
 
         public Interviewer(string? name, string? passwordHash)
-            :base(name, passwordHash, UserRole.Interviwer)
+            :base(name, passwordHash, UserRole.Interviewer)
         { }
 
         public IReadOnlyCollection<Session> Sessions { get => _sessions.AsReadOnly(); }

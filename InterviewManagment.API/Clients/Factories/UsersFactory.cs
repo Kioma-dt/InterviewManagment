@@ -37,7 +37,7 @@ namespace InterviewManagment.API.Clients.Factories
     public class InterviewerCreator(IPasswordHasher hasher)
         : IUserCreator
     {
-        public UserRole UserRole => UserRole.Interviwer;
+        public UserRole UserRole => UserRole.Interviewer;
 
         public User Create(string name, string password)
         {
