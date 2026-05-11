@@ -21,7 +21,7 @@ namespace InterviewManagment.API.Controllers
             return entity;
         }
 
-        public async Task Add(InterviewTask interviewTask)
+        public async Task<InterviewTask> Create(CreateInterviewTaskRequest request)
         {
             //var entity = await _interviewTasksRepository.GetById(interviewTask.Id);
 
@@ -29,20 +29,30 @@ namespace InterviewManagment.API.Controllers
             //{
             //    throw new NoEntityExcepion($"No Interview Task With Id {interviewTask.Id}");
             //}
-
+            var interviewTask = new InterviewTask(request.Content,
+                request.DifficultyLevel,
+                request.Theme);
             await _interviewTasksRepository.Add(interviewTask);
+
+            return interviewTask;
         }
 
-        public async Task Update(InterviewTask interviewTask)
+        public async Task<InterviewTask> Update(Guid id, UpdateInterviewTaskRequest request)
         {
-            var entity = await _interviewTasksRepository.GetById(interviewTask.Id);
+            var entity = await _interviewTasksRepository.GetById(id);
 
             if (entity is null)
             {
-                throw new NoEntityExcepion($"No Interview Task With Id {interviewTask.Id}");
+                throw new NoEntityExcepion($"No Interview Task With Id {id}");
             }
 
-            await _interviewTasksRepository.Update(interviewTask);
+            entity.Update(request.Content,
+                request.DifficultyLevel,
+                request.Theme);
+
+            await _interviewTasksRepository.Update(entity);
+
+            return entity;
         }
 
         public async Task Delete(Guid interviewTaskId)

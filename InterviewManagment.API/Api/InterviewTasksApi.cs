@@ -28,11 +28,11 @@ namespace InterviewManagment.API.Api
                 .WithDescription("Returns interview tasks by its id");
 
             groups
-                .MapPost("tasks", InterviewTasksAPI.HandleAdd)
-                .WithName("AddTask")
-                .WithDisplayName("Add Task")
+                .MapPost("tasks", InterviewTasksAPI.HandleCreate)
+                .WithName("CreateTask")
+                .WithDisplayName("Create Task")
                 .WithTags(["tasks"])
-                .WithDescription("Add new task");
+                .WithDescription("Create new task");
 
             groups
                 .MapDelete("tasks/{id}", InterviewTasksAPI.HandleDelete)
@@ -42,7 +42,7 @@ namespace InterviewManagment.API.Api
                 .WithDescription("Delete task by it's id");
 
             groups
-                .MapPut("tasks/{id}", InterviewTasksAPI.HandleUpdate)
+                .MapPatch("tasks/{id}", InterviewTasksAPI.HandleUpdate)
                 .WithName("UpdateTask")
                 .WithDisplayName("Update Task")
                 .WithTags(["tasks"])
@@ -94,13 +94,13 @@ namespace InterviewManagment.API.Api
 
         public static async Task<
             Results<Created<Success<InterviewTask>>, InternalServerError<Status>>
-        > HandleAdd(
+        > HandleCreate(
             [FromServices] InterviewTasksController controller,
-            [FromBody] InterviewTask interviewTask)
+            [FromBody] CreateInterviewTaskRequest request)
         {
             try
             {
-                await controller.Add(interviewTask);
+               var interviewTask =  await controller.Create(request);
                 return TypedResults.Created(
                     "Interview Task",
                     new Success<InterviewTask>(201, "created", interviewTask));
@@ -115,11 +115,12 @@ namespace InterviewManagment.API.Api
             Results<Ok<Success<InterviewTask>>, BadRequest<Status>, InternalServerError<Status>>
         > HandleUpdate(
             [FromServices] InterviewTasksController controller,
-            [FromBody] InterviewTask interviewTask)
+            [FromBody] UpdateInterviewTaskRequest request,
+            Guid id)
         {
             try
             {
-                await controller.Update(interviewTask);
+                var interviewTask = await controller.Update(id, request);
                 return TypedResults.Ok(
                     new Success<InterviewTask>(200, "success", interviewTask));
             }

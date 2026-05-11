@@ -23,27 +23,56 @@
         public DateTime EndTime { get; private set; }
         public bool IsBooked { get; private set; }
 
-        public bool SetStartTime(DateTime startTime) 
+        public bool SetTime(DateTime? startTime, DateTime? endTime)
         {
-            if (startTime >= EndTime)
+            if (startTime is not null)
             {
-                return false;
+                if (endTime is not null && startTime >= endTime)
+                {
+                    return false;
+                }
+                else if (startTime >= EndTime)
+                {
+                    return false;
+                }
+
+                StartTime = startTime.Value;
             }
 
-            StartTime = startTime;
+            if (endTime is not null) 
+            {
+                if (endTime <= StartTime)
+                {
+                    return false;
+                }
+
+                EndTime = endTime.Value;
+            }
+
             return true;
         }
 
-        public bool SetEndTime(DateTime endTime)
-        {
-            if (endTime <= StartTime)
-            {
-                return false;
-            }
+        //public bool SetStartTime(DateTime startTime) 
+        //{
+        //    if (startTime >= EndTime)
+        //    {
+        //        return false;
+        //    }
 
-            EndTime = endTime;
-            return true;
-        }
+        //    StartTime = startTime;
+        //    return true;
+        //}
+
+        //public bool SetEndTime(DateTime endTime)
+        //{
+        //    if (endTime <= StartTime)
+        //    {
+        //        return false;
+        //    }
+
+        //    EndTime = endTime;
+        //    return true;
+        //}
 
         public bool Book(Guid candidateId)
         {
@@ -54,6 +83,19 @@
 
             CandidateId = candidateId;
             IsBooked = true;
+
+            return true;
+        }
+
+        public bool UnBook()
+        {
+            if (!IsBooked)
+            {
+                return false;
+            }
+
+            CandidateId = null;
+            IsBooked = false;
 
             return true;
         }

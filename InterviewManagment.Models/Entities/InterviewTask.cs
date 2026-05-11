@@ -26,5 +26,12 @@ namespace InterviewManagment.Models.Entities
         public string? Theme { get; private set; }
 
         public IReadOnlyCollection<Session> Sessions { get => _sessions.AsReadOnly(); }
+
+        public void Update(string? content, int difficultyLevel, string? theme)
+        {
+            Content = content;
+            DifficultyLevel = difficultyLevel;
+            Theme = theme;
+        }
     }
 }
